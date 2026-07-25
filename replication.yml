@@ -6,8 +6,6 @@ paper:
   year: 2022
   authors: Robert A. Blair, Manuel Moscoso, Andrés Vargas Castillo, Michael Weintraub
   dependencies:
-    - dataverse
-    - haven
     - yaml
 
 maintainer:
@@ -19,11 +17,14 @@ collections:
 
 repo: replicate-anything/rep-10.1017-s0003055422000284
 
+# Pattern B (default): surgical file-id pull → outputs/ (not full DVN zip)
 dataverse:
   doi: https://doi.org/10.7910/DVN/OXSQMU
   server: dataverse.harvard.edu
   dataset: "10.7910/DVN/OXSQMU"
-  file: data-1.tab
+  file_id: "14058927"
+  original: true
+  # Direct: https://dataverse.harvard.edu/api/access/datafile/14058927?format=original
 
 languages:
   - r
@@ -37,13 +38,14 @@ steps:
   - id: access_data
     type: transform
     label: Access data from Dataverse
-    description: Download analysis dataset from Harvard Dataverse and save as Stata .dta
-    engine: r
+    description: >
+      Surgical download of analysis .dta (file 14058927, format=original)
+      into outputs/data.dta — not a full deposit archive.
+    engine: dataverse
+    file_id: "14058927"
+    original: true
+    # Optional thin runner (engine: dataverse also works without code:)
     code: code/steps/access_data.R
-    dependencies:
-      - dataverse
-      - haven
-      - yaml
     outputs:
       - outputs/data.dta
 

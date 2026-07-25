@@ -3,14 +3,14 @@
 Folder-backed replication study for [replicateEverything](https://github.com/replicate-anything/replicateEverything).
 
 - **Paper:** [10.1017/S0003055422000284](https://doi.org/10.1017/S0003055422000284)
-- **Data:** [Harvard Dataverse 10.7910/DVN/OXSQMU](https://doi.org/10.7910/DVN/OXSQMU) — fetched by `access_data` (not committed)
-- **Engines:** R (data access) + Stata 17+ (tables)
+- **Data:** [Harvard Dataverse 10.7910/DVN/OXSQMU](https://doi.org/10.7910/DVN/OXSQMU) — Pattern B surgical file `14058927` → `outputs/data.dta` (not committed; not a full archive)
+- **Engines:** `engine: dataverse` (access) + Stata 17+ (tables)
 
 ## Pipeline
 
 | Step | Engine | Output |
 |------|--------|--------|
-| `access_data` | R | `outputs/data.dta` |
+| `access_data` | dataverse | `outputs/data.dta` |
 | `tab_1` | Stata | `outputs/tab_1.html` |
 
 ## Run locally
