@@ -5,6 +5,7 @@ paper:
   journal: American Political Science Review
   year: 2022
   authors: Robert A. Blair, Manuel Moscoso, Andrés Vargas Castillo, Michael Weintraub
+  source_repository: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/OXSQMU
   dependencies:
     - yaml
 
